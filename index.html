@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arrow Master - Archery Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="menu active">
+            <h1>🏹 Arrow Master</h1>
+            <p>60 seconds to score big!</p>
+            <p class="sub-text">Hit targets & flying birds! 🐦</p>
+            <button id="startBtn" class="btn-primary">Start Game</button>
+            <button id="instructionsBtn" class="btn-secondary">How to Play</button>
+            <div id="instructions" class="hidden">
+                <h3>Controls</h3>
+                <p><strong>Desktop:</strong></p>
+                <ul>
+                    <li>A/D or Arrow Keys - Move archer</li>
+                    <li>Mouse - Aim</li>
+                    <li>Hold Right Click - Charge shot</li>
+                    <li>Release - Fire arrow</li>
+                </ul>
+                <p><strong>Mobile:</strong></p>
+                <ul>
+                    <li>Tap buttons - Move archer</li>
+                    <li>Touch & hold screen - Charge shot</li>
+                    <li>Release - Fire arrow</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Mobile Controls -->
+        <div id="mobileControls" class="hidden">
+            <button id="moveLeft" class="mobile-btn">◀</button>
+            <button id="moveRight" class="mobile-btn">▶</button>
+        </div>
+
+        <!-- HUD Overlay -->
+        <div id="hud" class="hidden">
+            <div id="hudTop">
+                <div id="scoreDisplay">Score: <span id="score">0</span></div>
+                <div id="levelDisplay">⏱️ <span id="level">60s</span></div>
+                <div id="accuracyDisplay">Accuracy: <span id="accuracy">100</span>%</div>
+            </div>
+            <div id="chargeBarContainer">
+                <div id="chargeBar"></div>
+            </div>
+            <div id="streakDisplay" class="hidden">
+                🔥 Streak: <span id="streak">0</span>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="menu hidden">
+            <h2>⏸️ Paused</h2>
+            <button id="resumeBtn" class="btn-primary">Resume</button>
+            <button id="restartBtn" class="btn-secondary">Restart</button>
+            <button id="quitBtn" class="btn-secondary">Main Menu</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsMenu" class="menu hidden">
+            <h2>⏱️ Time's Up!</h2>
+            <div id="resultsContent">
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <p>Accuracy: <span id="finalAccuracy">0</span>%</p>
+                <p>Hits: <span id="finalHits">0</span> / <span id="finalShots">0</span></p>
+                <p id="bonusMessage" class="hidden">🌟 Bonus: +<span id="bonusPoints">0</span></p>
+            </div>
+            <button id="nextLevelBtn" class="btn-primary">Play Again</button>
+            <button id="retryBtn" class="btn-secondary">Main Menu</button>
+        </div>
+
+        <!-- Audio Toggle -->
+        <button id="muteBtn" class="icon-btn">🔊</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

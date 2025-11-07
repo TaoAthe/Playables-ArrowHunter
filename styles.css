@@ -1,0 +1,320 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#gameCanvas {
+    display: none;
+    max-width: 100%;
+    max-height: 100%;
+    background: #87CEEB;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    cursor: crosshair;
+}
+
+#gameCanvas.active {
+    display: block;
+}
+
+/* Menus */
+.menu {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 400px;
+    z-index: 100;
+    display: none;
+}
+
+.menu.active {
+    display: block;
+}
+
+.menu h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #667eea;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #764ba2;
+}
+
+.menu p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.menu .sub-text {
+    font-size: 1em;
+    margin-top: -10px;
+    color: #888;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    padding: 15px 40px;
+    margin: 10px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-secondary {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+.btn-secondary:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* Instructions */
+#instructions {
+    text-align: left;
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 10px;
+}
+
+#instructions h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+#instructions ul {
+    margin-left: 20px;
+    margin-top: 5px;
+}
+
+#instructions li {
+    margin: 5px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 50;
+    padding: 20px;
+}
+
+#hudTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px 20px;
+    border-radius: 15px;
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#hudTop > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#score, #level, #accuracy {
+    color: #FFD700;
+}
+
+/* Charge Bar */
+#chargeBarContainer {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    border: 2px solid #FFD700;
+    overflow: hidden;
+    display: none;
+}
+
+#chargeBarContainer.active {
+    display: block;
+}
+
+#chargeBar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4ade80 0%, #FFD700 50%, #ef4444 100%);
+    transition: width 0.05s linear;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+/* Streak Display */
+#streakDisplay {
+    position: absolute;
+    top: 100px;
+    right: 20px;
+    background: rgba(255, 69, 0, 0.9);
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* Mobile Controls */
+#mobileControls {
+    position: absolute;
+    bottom: 80px;
+    left: 20px;
+    display: flex;
+    gap: 20px;
+    z-index: 50;
+}
+
+.mobile-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 3px solid #667eea;
+    border-radius: 50%;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    pointer-events: all;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-btn:active {
+    background: #667eea;
+    color: white;
+    transform: scale(0.95);
+}
+
+/* Mute Button */
+#muteBtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5em;
+    cursor: pointer;
+    z-index: 200;
+    pointer-events: all;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+#muteBtn:hover {
+    transform: scale(1.1);
+}
+
+/* Results Content */
+#resultsContent {
+    margin: 20px 0;
+}
+
+#resultsContent p {
+    font-size: 1.3em;
+    margin: 10px 0;
+    color: #333;
+}
+
+#bonusMessage {
+    color: #FFD700;
+    font-weight: bold;
+    animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .menu {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+
+    .menu h1 {
+        font-size: 2em;
+    }
+
+    #hudTop {
+        font-size: 0.9em;
+        padding: 10px 15px;
+    }
+
+    #chargeBarContainer {
+        width: 200px;
+        bottom: 150px;
+    }
+}
+
+@media (min-width: 769px) {
+    #mobileControls {
+        display: none !important;
+    }
+}
